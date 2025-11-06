@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin & Earn Game</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #3b82f6, #9333ea);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 10px solid #fff;
+            background: conic-gradient(
+                #f87171 0deg 60deg,
+                #facc15 60deg 120deg,
+                #34d399 120deg 180deg,
+                #60a5fa 180deg 240deg,
+                #a78bfa 240deg 300deg,
+                #fbbf24 300deg 360deg
+            );
+            transition: transform 4s ease-out;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 30px solid #fff;
+        }
+
+        button {
+            margin-top: 25px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        /* Ad section */
+        .ad-section {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎡 Spin & Earn Game 🎁</h1>
+
+    <div class="wheel-container">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel"></div>
+    </div>
+
+    <button id="spinBtn">Spin Now!</button>
+
+    <div class="result" id="resultText">চাকা ঘোরান এবং পুরস্কার জিতুন!</div>
+
+    <div class="ad-section">
+        <!-- এখানে তোমার বিজ্ঞাপন স্ক্রিপ্ট বসানো হয়েছে -->
+        <script src='//libtl.com/sdk.js' data-zone='10125812' data-sdk='show_10125812'></script>
+    </div>
+
+    <script>
+        const wheel = document.getElementById("wheel");
+        const resultText = document.getElementById("resultText");
+        const spinBtn = document.getElementById("spinBtn");
+
+        const rewards = [
+            "৳10 জিতেছো!",
+            "৳5 জিতেছো!",
+            "Try Again 😅",
+            "৳20 Bonus!",
+            "৳50 Big Win!",
+            "Better Luck Next Time!"
+        ];
+
+        let spinning = false;
+
+        spinBtn.addEventListener("click", () => {
+            if (spinning) return;
+            spinning = true;
+
+            const randomDegree = 3600 + Math.floor(Math.random() * 360);
+            wheel.style.transform = `rotate(${randomDegree}deg)`;
+
+            setTimeout(() => {
+                spinning = false;
+                const rewardIndex = Math.floor(Math.random() * rewards.length);
+                resultText.textContent = "🎉 " + rewards[rewardIndex];
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
